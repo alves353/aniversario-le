@@ -554,5 +554,54 @@
 })();
 </script>
 
+
+<script>
+// Interações das cartas e do potinho de desejos
+(() => {
+  // Cartões: toque/clique para virar; Enter ou Espaço também funcionam.
+  document.querySelectorAll('.flip-card').forEach((card) => {
+    const toggle = () => {
+      card.classList.toggle('flipped');
+      card.setAttribute('aria-pressed', card.classList.contains('flipped') ? 'true' : 'false');
+    };
+    card.addEventListener('click', toggle);
+    card.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        toggle();
+      }
+    });
+  });
+
+  // Bilhetes aleatórios
+  const wishButton = document.getElementById('wish-btn');
+  const wishText = document.getElementById('wish-text');
+  const wishes = [
+    'Que seu novo ciclo seja cheio de paz, saúde e abraços apertados.',
+    'Que nunca faltem motivos para sorrir e coragem para realizar seus sonhos.',
+    'Que a vida seja gentil com você e retribua todo o bem que existe no seu coração.',
+    'Que cada novo dia traga uma surpresa bonita e um motivo para acreditar.',
+    'Mesmo de longe, espero que você sinta todo o carinho que estou mandando.',
+    'Que seus sonhos encontrem caminhos abertos e que você nunca duvide da sua força.',
+    'Desejo que seu coração esteja sempre em paz e cercado de amor.',
+    'Que venham conquistas, momentos leves e muitas histórias bonitas para viver.'
+  ];
+  if (wishButton && wishText) {
+    let previous = -1;
+    wishButton.addEventListener('click', () => {
+      let next;
+      do { next = Math.floor(Math.random() * wishes.length); } while (wishes.length > 1 && next === previous);
+      previous = next;
+      wishText.style.opacity = '0';
+      window.setTimeout(() => {
+        wishText.textContent = '“' + wishes[next] + '”';
+        wishText.style.opacity = '1';
+      }, 180);
+      wishButton.textContent = 'Tirar outro bilhete ✦';
+    });
+  }
+})();
+</script>
+
 </body>
 </html>
